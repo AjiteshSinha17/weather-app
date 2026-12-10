@@ -63,3 +63,7 @@ Run `flutter analyze` after installing dependencies. With a valid local API key 
 - Search history remains available after restarting the app.
 
 For troubleshooting, check the API key and network connection for failed requests, city spelling for missing results, and API quota if requests are rate-limited. These are suggested checks, not recorded test results.
+
+## Reproducing weather-related issues
+
+When reporting an issue, include the Flutter version (`flutter --version`), target platform, city queried, and whether the failure occurs on initial load or refresh. Record the expected and actual behavior and any HTTP status available, but redact API keys and request URLs containing credentials. Use a known city and an intentionally invalid city to distinguish connectivity problems from lookup failures. Do not repeatedly retry rate-limited requests; wait according to the provider's guidance.
