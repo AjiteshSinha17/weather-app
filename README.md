@@ -67,3 +67,7 @@ For troubleshooting, check the API key and network connection for failed request
 ## Reproducing weather-related issues
 
 When reporting an issue, include the Flutter version (`flutter --version`), target platform, city queried, and whether the failure occurs on initial load or refresh. Record the expected and actual behavior and any HTTP status available, but redact API keys and request URLs containing credentials. Use a known city and an intentionally invalid city to distinguish connectivity problems from lookup failures. Do not repeatedly retry rate-limited requests; wait according to the provider's guidance.
+
+## Weather data presentation checks
+
+When reviewing weather cards and details, compare the displayed city, temperature and units with the same API response. The API is configured for metric units, so temperature labels should communicate Celsius consistently. Include a negative temperature and a fractional temperature in future fixture-based tests to catch formatting assumptions. For search history, check that revisiting a city and restarting the app preserves the intended history behavior. These are proposed checks, not verified test outcomes.
