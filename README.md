@@ -71,3 +71,7 @@ When reporting an issue, include the Flutter version (`flutter --version`), targ
 ## Weather data presentation checks
 
 When reviewing weather cards and details, compare the displayed city, temperature and units with the same API response. The API is configured for metric units, so temperature labels should communicate Celsius consistently. Include a negative temperature and a fractional temperature in future fixture-based tests to catch formatting assumptions. For search history, check that revisiting a city and restarting the app preserves the intended history behavior. These are proposed checks, not verified test outcomes.
+
+## Network recovery checks
+
+During manual verification, disable connectivity before refreshing weather details, then restore connectivity and retry. Check whether the UI distinguishes a failed refresh from an empty successful response and whether previously displayed data remains understandable. Record actual behavior before changing error handling.
