@@ -16,15 +16,9 @@ class WeatherController extends GetxController {
 
   Map<String, Weather> get cityToWeather => _cityToWeather;
 
-  // loadWeatherForCities method
-  // This method fetches weather data for a list of cities.
-  // It returns a list of Weather objects if successful, or null if there's an error.
-  // It also updates the cityToWeather map with the new data.
-  // It also updates the errorMessage if there's an error.
-  // It also updates the isLoading flag to false if the operation is complete.
-  // It also updates the cityToWeather map with the new data.
-  // It also updates the errorMessage if there's an error.
-
+  /// Loads cities sequentially and stores each successful response.
+  /// A failed request stops the remaining loads and sets [errorMessage].
+  /// The loading flag is always cleared when the operation finishes.
   Future<void> loadWeatherForCities(List<String> cityNames) async {
     isLoading.value = true;
     errorMessage.value = '';
@@ -41,14 +35,9 @@ class WeatherController extends GetxController {
     }
   }
 
-  // fetchSingleCity method
-  // This method fetches weather data for a single city.
-  // It returns a Weather object if successful, or null if there's an error.
-  // It also updates the cityToWeather map with the new data.
-  // It also updates the errorMessage if there's an error.
-  // It also updates the isLoading flag to false if the operation is complete.
-  // It also updates the cityToWeather map with the new data.
-  // It also updates the errorMessage if there's an error.
+  /// Fetches one city, caches its weather and returns the result.
+  /// Returns null and records [errorMessage] when the request fails.
+  /// This method does not change the home screen's loading flag.
   Future<Weather?> fetchSingleCity(String cityName) async {
     try {
       final Weather weather = await _weatherService.fetchWeatherByCity(
